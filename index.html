@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FMGB arrival card</title>
+<meta name="claude:search" content="An end-of-semester course survey in English and Chinese, styled as an airline arrival card for FMGB Airways. It shows one question at a time with a boarding-pass welcome, a little plane that flies along the route as students move through nine questions, friendly reactions to answers, a final check page and a landed stamp at the end. Students rate the journey, pick the topics they liked most and least, share one thing they remember, and write a postcard to the teacher. Also known as a course evaluation, feedback form or questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:#0a1b33;--sky2:#12305a;--org:#ff8f3d;--org2:#e8731f;--orgsoft:light-dark(#fff1e6,#3a2614);
+--paper:light-dark(#ffffff,#10233f);--paper2:light-dark(#f4f6fa,#0c1c34);
+--ink:light-dark(#0d1a2e,#eef3fb);--mute:light-dark(#5a6b82,#a9b8cd);--line:light-dark(#d9e0ea,#26466f);
+--chip:light-dark(#eef2f8,#173259);--chiph:light-dark(#e2e8f2,#1d3c68);--err:light-dark(#c8341f,#ff8a73);--ok:light-dark(#1d7a4a,#7fd8a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(1px 1px at 12% 18%,#ffffff55 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#ffffff44 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 34%,#ffffff33 50%,transparent 51%),radial-gradient(1px 1px at 30% 62%,#ffffff33 50%,transparent 51%),radial-gradient(120% 70% at 85% -10%,#1d4a85 0%,var(--sky) 55%) fixed,var(--sky)}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.12}
+h1:focus,h2:focus{outline:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.zh{display:block;font:500 15px/1.45 Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--mute);margin-top:4px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:6;background:linear-gradient(var(--sky) 70%,transparent);padding:12px 0 18px}
+.top .wrap{display:flex;align-items:center;gap:12px;color:#c9d6ea;font-size:13px}
+.top .code{font:700 14px "JetBrains Mono",monospace;color:#fff}
+.track{flex:1;height:24px;position:relative}
+.track:before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px dashed #3a5a86}
+.track i{position:absolute;left:0;top:11px;height:2px;background:var(--org);width:0;transition:width .5s ease}
+.track svg{position:absolute;top:0;width:24px;height:24px;left:0;transform:translateX(-50%);transition:left .5s ease}
+.track .dots{position:absolute;inset:0}
+.track .dots b{position:absolute;top:8px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2a4a78}
+.track .dots b.on{background:var(--org)}
+.top .where{text-align:right;line-height:1.25;min-width:84px}
+.top .where b{display:block;color:#fff;font:700 14px "JetBrains Mono",monospace}
+body[data-at=welcome] .top,body.done .top{display:none}
+
+/* steps */
+main{padding:6px 0 132px}
+.step{animation:in .45s ease both}
+.step.back{animation-name:inback}
+@keyframes in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inback{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border-radius:22px;padding:clamp(20px,5vw,32px);box-shadow:0 18px 44px rgba(0,0,0,.32);position:relative}
+.card.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font:600 13px "JetBrains Mono",monospace;color:var(--org2);letter-spacing:.4px;text-transform:uppercase}
+.kicker span{color:var(--mute);text-transform:none;letter-spacing:0;font-family:Inter,"Noto Sans TC",sans-serif}
+.step h2{font-size:clamp(23px,5.2vw,30px);font-weight:700}
+.step h2 .zh{font-size:clamp(16px,3.6vw,18px);margin-top:8px}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.need{display:none;margin-top:14px;padding:10px 14px;border-radius:12px;background:light-dark(#fdecea,#3a1a16);color:var(--err);font-size:14px}
+.step.bad .need{display:block}
+.react{min-height:1.6em;margin:16px 0 0;font-weight:600;color:var(--org2)}
+.react:empty{margin:0;min-height:0}
+@media(prefers-reduced-motion:reduce){.step,.card.shake{animation:none}.track i,.track svg{transition:none}}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;width:100%}
+
+/* inputs */
+.opts input,.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label,.stars label{position:relative;cursor:pointer;display:block}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--chip);border:2px solid transparent;font-weight:600;transition:background .15s,border-color .15s,transform .15s}
+.opts label:hover .pill{background:var(--chiph)}
+.opts input:checked+.pill{background:var(--org);color:#2a1405;border-color:var(--org2)}
+.opts input:focus-visible+.pill,.stars input:focus-visible+span{outline:3px solid var(--org);outline-offset:3px}
+.opts input:disabled+.pill{opacity:.4;cursor:not-allowed}
+.pill .zh{display:inline;margin:0;font-size:14px;color:inherit;opacity:.75}
+
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.scale .pill{font:700 20px Outfit,sans-serif;min-height:58px;padding:8px 0}
+.nps{grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.nps .pill{font-size:17px;min-height:52px}
+@media(max-width:520px){.nps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ends{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:13px;margin-top:8px}
+.ends span:last-child{text-align:right}
+.ends .zh{font-size:13px;margin-top:0}
+
+.words{display:grid;gap:10px;margin-top:22px}
+.words .pill{justify-content:flex-start;text-align:left;padding:12px 18px}
+.words .pill .dot{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--paper)}
+.words input:checked+.pill .dot{border-color:#2a1405;background:radial-gradient(circle,#2a1405 0 5px,var(--paper) 6px)}
+
+.stars{display:flex;justify-content:center;gap:clamp(4px,2vw,12px);margin-top:26px}
+.stars span{display:block;border-radius:14px}
+.stars svg{width:clamp(48px,13vw,62px);height:clamp(48px,13vw,62px);fill:var(--chip);stroke:var(--line);stroke-width:1;transition:fill .15s,transform .2s;display:block}
+.stars label:hover svg{transform:scale(1.08)}
+.stars label.on svg{fill:var(--org);stroke:var(--org2)}
+.stars + .ends{margin-top:10px}
+
+.pair{margin-top:22px;padding:16px;border-radius:16px;background:var(--paper2)}
+.pair+.pair{margin-top:12px}
+.pair>b{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font:800 clamp(22px,4.4vw,26px)/1.2 Outfit,sans-serif;color:var(--ink);padding-left:12px;border-left:4px solid var(--org)}
+.pair>b .zh{display:inline;margin:0;font-size:clamp(18px,3.6vw,20px);font-weight:700;color:var(--ink)}
+.pair .scale{margin-top:10px}
+.pair .pill{min-height:50px;font-size:18px;background:var(--paper)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips .pill{min-height:46px;font-weight:500;padding:8px 14px}
+.chips input:checked+.pill:before{content:"✓";font-weight:800}
+.chips .fav{font-size:11px;font-weight:700;color:var(--org2);letter-spacing:.3px}
+.count{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:14px}
+.count i{display:inline-flex;gap:4px}
+.count i b{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.count i b.on{background:var(--org)}
+
+textarea,input[type=text]{width:100%;font:16px/1.55 Inter,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper2);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:16px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--org);background:var(--paper)}
+.why label{display:block;margin-top:20px;font-weight:600;font-size:15px}
+.why label .zh{display:inline;margin-left:6px;font-size:14px}
+.why input{margin-top:8px}
+
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.starters button{font:500 14px Inter,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper2);border:1px dashed var(--line);border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer}
+.starters button:hover{border-color:var(--org)}
+.starters button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+
+.postcard{margin:18px 0 0;background:light-dark(#fffaf2,#16294a);border-radius:14px;border:1px solid var(--line);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px}
+.postcard textarea{margin:0;min-height:200px;border:0;border-radius:0;background:transparent;padding:4px 2px;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.postcard textarea:focus{background:transparent;background-image:repeating-linear-gradient(transparent 0 31px,var(--org) 31px 32px)}
+.postcard .side{border-left:2px solid var(--line);padding-left:14px;display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--mute)}
+.postcard .side b{color:var(--ink);display:block;font-size:15px}
+.postcard .side .zh{font-size:13px;margin-top:0}
+@media(max-width:560px){.postcard{grid-template-columns:minmax(0,1fr)}.postcard .side{border-left:0;border-top:2px solid var(--line);padding:12px 0 0;flex-direction:row;justify-content:space-between}}
+.tick{display:flex;gap:12px;align-items:center;margin-top:16px;cursor:pointer;min-height:44px}
+.tick input{width:24px;height:24px;accent-color:var(--org2);flex:none}
+.tick .zh{margin-top:0}
+
+/* welcome */
+.welcome{color:#fff;padding-top:clamp(28px,7vw,60px)}
+.welcome .brand{font:700 13px "JetBrains Mono",monospace;letter-spacing:1.5px;color:var(--org)}
+.welcome h1{font-size:clamp(40px,9vw,60px);font-weight:800;letter-spacing:-.5px;margin-top:8px}
+.welcome h1 .zh{display:inline;font:700 .5em Outfit,"Noto Sans TC",sans-serif;color:#c9d6ea;margin-left:6px}
+.welcome .lead{color:#dbe5f3;font-size:17px;max-width:32em;margin:14px 0 0}
+.welcome .lead .zh{color:#a9bbd4;font-size:15px}
+.facts3{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.facts3 li{padding:8px 14px;border:1px solid #3a5a86;border-radius:999px;font-size:14px;color:#fff;background:#0f2748}
+.facts3 li span{color:#a9bbd4}
+.pass{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) 112px;background:#fff;color:#0d1a2e;border-radius:20px;box-shadow:0 22px 48px rgba(0,0,0,.4);overflow:hidden;transform:rotate(-1.2deg)}
+.pass .main{padding:18px 20px}
+.pass .tp{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700;font-family:Outfit,sans-serif;color:var(--sky2)}
+.pass .tp span:last-child{color:var(--org2);font-size:14px}
+.route{display:flex;align-items:center;gap:12px;margin:14px 0 12px}
+.route b{font:800 clamp(28px,6vw,40px)/1 Outfit,sans-serif;color:var(--sky)}
+.route small{display:block;font-size:13px;color:#5a6b82}
+.route .fly{flex:1;height:24px;position:relative}
+.route .fly:before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px dashed #b8c4d4}
+.route .fly svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:26px;height:24px}
+.pfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pfacts div{font-size:13px;color:#5a6b82}
+.pfacts b{display:block;font:700 15px "JetBrains Mono",monospace;color:#0d1a2e}
+.stub{background:var(--org);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;color:#2a1405}
+.stub:before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;border-left:3px dotted #fff}
+.stub b{font:800 30px Outfit,sans-serif}
+.stub .bars{width:70px;height:46px;background:repeating-linear-gradient(90deg,#2a1405 0 2px,transparent 2px 4px,#2a1405 4px 7px,transparent 7px 9px,#2a1405 9px 10px,transparent 10px 13px)}
+.stub small{font-size:13px}
+@media(max-width:520px){.pass{grid-template-columns:minmax(0,1fr);transform:none}.stub{flex-direction:row;padding:12px 16px}.stub:before{left:8px;right:8px;top:-1px;bottom:auto;border-left:0;border-top:3px dotted #fff}.pfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.resume{margin-top:18px;padding:12px 16px;border-radius:14px;background:#0f2748;border:1px solid #3a5a86;color:#dbe5f3;font-size:14px}
+
+/* review */
+.rvlist{display:grid;gap:8px;margin-top:20px}
+.rv{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:2px solid transparent;background:var(--paper2);color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.rv:hover{border-color:var(--line)}
+.rv:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.rv .n{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--org);color:#2a1405;font-size:13px;font-weight:700}
+.rv .t b{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.rv .t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.rv .e{font-size:13px;color:var(--org2);font-weight:600;white-space:nowrap}
+.rv.skip .n{background:var(--line);color:var(--mute)}
+.rv.skip .t span{color:var(--mute);font-weight:500}
+.rv.miss{border-color:var(--err)}
+.rv.miss .n{background:var(--err);color:#fff}
+.rv.miss .t span{color:var(--err)}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:22px 0 max(16px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--sky) 38%)}
+.nav .wrap{display:flex;gap:10px;align-items:center}
+.nav button{font:700 17px Outfit,"Noto Sans TC",sans-serif;border:0;border-radius:16px;min-height:56px;cursor:pointer}
+#prev{flex:none;background:#173259;color:#fff;padding:0 20px}
+#prev:hover{background:#1f3f6d}
+#next{flex:1;background:var(--org);color:#2a1405;padding:0 22px;box-shadow:0 10px 24px rgba(255,143,61,.35);transition:background .15s,opacity .15s}
+#next:hover{background:#ffa15c}
+#next.wait{background:#6b5a4c;color:#f3e3d4;box-shadow:none}
+.nav button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#next:disabled{opacity:.7;cursor:wait}
+.nav .msg{color:#ffd2b0;font-size:14px;text-align:center;min-height:0;margin:0 0 10px}
+.nav .msg:empty{display:none}
+.foot{color:#8fa3c0;font-size:13px;text-align:center;margin:18px 0 0}
+body.done .nav{display:none}
+
+/* landed */
+.landed{color:#eef6fc;padding:56px 0 80px}
+.landed .lwrap{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.landed .thx{text-align:center;margin-bottom:clamp(28px,5vw,48px)}
+.landed .thx h2{font-size:clamp(28px,5vw,40px);font-weight:800;color:#fff}
+.landed .thx h2 .zh{font-size:19px;margin-top:8px;color:#c9dbea}
+.bye{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:760px){.bye{grid-template-columns:minmax(0,1fr)}}
+.photo{justify-self:center;width:100%;max-width:400px;position:relative;isolation:isolate}
+.photo img{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.photo::after{content:"";position:absolute;inset:-12px;border:2px dashed rgba(255,143,61,.7);border-radius:28px;z-index:-1}
+.landed .mark{position:absolute;right:-18px;bottom:-22px;width:124px;height:124px;border:4px solid #ff8f3d;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ff8f3d;background:rgba(10,27,51,.88);transform:rotate(-10deg);font:800 22px Outfit,sans-serif;box-shadow:inset 0 0 0 4px rgba(10,27,51,.88),inset 0 0 0 6px #ff8f3d,0 10px 24px rgba(0,0,0,.4);animation:stamp .5s .35s cubic-bezier(.2,1.6,.4,1) both}
+.landed .mark small{font:600 11px "JetBrains Mono",monospace;margin-top:2px}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(-10deg)}}
+.words p{margin:0 0 14px;max-width:32em;color:#d6e3f0}
+.words .last{font:700 clamp(30px,4.6vw,50px)/1.08 Outfit,sans-serif;color:#fff;margin-bottom:20px}
+.words .last em{font-style:normal;color:#ff8f3d}
+.reach{list-style:none;padding:0;margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:12px}
+.reach li{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 18px}
+.reach span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.reach b,.reach a{font:600 19px/1.2 Outfit,sans-serif;color:#ffb27a;text-decoration:none;user-select:all}
+.reach a{user-select:auto;display:inline-flex;align-items:center;min-height:28px}
+.reach a:hover{text-decoration:underline}
+.reach a:focus-visible{outline:3px solid #ffb27a;outline-offset:3px;border-radius:4px}
+.words .sign{margin-top:22px;opacity:.85}
+.landed .note{font-size:14px;margin:28px auto 0;max-width:36em;text-align:center;color:#ff8a73}
+@media(prefers-reduced-motion:reduce){.landed .mark{animation:none}}
+</style>
+</head>
+<body data-at="welcome">
+
+<header class="top" aria-label="Progress">
+  <div class="wrap">
+    <span class="code" aria-hidden="true">FJU</span>
+    <div class="track" aria-hidden="true"><div class="dots" id="dots"></div><i id="trail"></i><svg id="plane" viewBox="0 0 24 24"><path fill="#ff8f3d" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+    <span class="code" aria-hidden="true">YOU</span>
+    <div class="where" aria-live="polite"><b id="count">1 / 9</b><span id="sec">Your flight</span></div>
+  </div>
+</header>
+
+<main>
+<form class="wrap" id="card" novalidate>
+
+  <section class="step welcome" data-step="welcome">
+    <div class="brand">FMGB AIRWAYS · FLIGHT 115</div>
+    <h1 tabindex="-1">Arrival card<span class="zh">抵達卡</span></h1>
+    <p class="lead">You've landed! This card helps me make the next journey better. It is anonymous and not graded.<span class="zh">歡迎抵達！填這張卡，幫我把下一趟旅程變得更好。匿名、不計分。</span></p>
+    <ul class="facts3">
+      <li>9 questions <span>9 題</span></li>
+      <li>About 3 minutes <span>約 3 分鐘</span></li>
+      <li>English or 中文 <span>都可以</span></li>
+      <li>No names or emails are collected. <span>不會收集姓名或 email。</span></li>
+    </ul>
+    <div class="pass" aria-hidden="true">
+      <div class="main">
+        <div class="tp"><span>FMGB Airways</span><span>Boarding pass</span></div>
+        <div class="route">
+          <div><b>FJU</b><small>Sep 2026</small></div>
+          <div class="fly"><svg viewBox="0 0 24 24"><path fill="#ff8f3d" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+          <div style="text-align:right"><b>YOU</b><small>Next destination</small></div>
+        </div>
+        <div class="pfacts">
+          <div>Flight<b>FMGB 115</b></div>
+          <div>Date<b>24 DEC</b></div>
+          <div>Gate<b>Final</b></div>
+          <div>Seat<b>Yours</b></div>
+        </div>
+      </div>
+      <div class="stub"><small>Seat</small><b>1A</b><div class="bars"></div></div>
+    </div>
+    <p class="resume" id="resume" hidden>Your unsent answers were kept on this device, so you can pick up where you left off. 你還沒送出的答案留在這台裝置上，可以接著填。</p>
+  </section>
+
+  <section class="step" data-step="q1" data-sec="Your flight" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q1 · Your flight <span>你的航程</span></span>
+      <h2 tabindex="-1">Overall, how was this journey?<span class="zh">整體來說，這趟旅程如何？</span></h2></legend>
+      <div class="stars" id="q1stars"></div>
+      <div class="ends"><span>1 · A bumpy ride<span class="zh">一路顛簸</span></span><span>5 · A first-class journey<span class="zh">頭等艙體驗</span></span></div>
+      <p class="react" id="r-q1" aria-live="polite"></p>
+      <p class="need">Tap a star to rate. 點一顆星評分。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q2" data-sec="Your flight" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q2 · Your flight <span>你的航程</span></span>
+      <h2 tabindex="-1">How much did you learn in this course?<span class="zh">這門課你學到多少？</span></h2></legend>
+      <div class="opts scale" data-scale="q2" data-n="5"></div>
+      <div class="ends"><span>1 · Very little<span class="zh">很少</span></span><span style="text-align:center">3 · A fair amount<span class="zh">不少</span></span><span>5 · A great deal<span class="zh">非常多</span></span></div>
+      <p class="react" id="r-q2" aria-live="polite"></p>
+      <p class="need">Pick a number to continue. 選一個數字就能繼續。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q3" data-sec="Your flight" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q3 · Your flight <span>你的航程</span></span>
+      <h2 tabindex="-1">The English in this class was…<span class="zh">這堂課的英文程度…</span></h2></legend>
+      <div class="opts words" data-words="q3" data-opts="Too easy=太簡單|A bit easy=有點簡單|Just right=剛剛好|A bit challenging=有點挑戰|Too hard=太難"></div>
+      <p class="react" id="r-q3" aria-live="polite"></p>
+      <p class="need">Pick one to continue. 選一個就能繼續。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q4" data-sec="Your flight" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q4 · Your flight <span>你的航程</span></span>
+      <h2 tabindex="-1">How comfortable were you speaking English in class?<span class="zh">在課堂上用英文發言，你覺得自在嗎？</span></h2></legend>
+      <p class="hint">1 · Very nervous 非常緊張 &nbsp;·&nbsp; 3 · Getting there 慢慢習慣 &nbsp;·&nbsp; 5 · Fully confident 很有自信</p>
+      <div class="pair"><b>Before this course<span class="zh">修課前</span></b><div class="opts scale" data-scale="q4_before" data-n="5"></div></div>
+      <div class="pair"><b>Now<span class="zh">現在</span></b><div class="opts scale" data-scale="q4_now" data-n="5"></div></div>
+      <p class="react" id="r-q4" aria-live="polite"></p>
+      <p class="need">Please answer both rows. 兩列都要回答。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q6" data-sec="Souvenirs" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q5 · Souvenirs <span>旅途紀念品</span></span>
+      <h2 tabindex="-1">Which topics did you like most?<span class="zh">你最喜歡哪些課題？</span></h2></legend>
+      <p class="hint">Pick 1 to 3. 選 1 到 3 個。</p>
+      <div class="opts chips" data-topics="q6"></div>
+      <div class="count" id="q6c"></div>
+      <div class="why"><label for="q6_why">Why? <span class="zh">為什麼？選填</span></label>
+      <input type="text" id="q6_why" name="q6_why" placeholder="Optional · 選填"></div>
+      <p class="need">Pick at least one topic. 請至少選一個課題。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q7" data-sec="Souvenirs" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q6 · Souvenirs <span>旅途紀念品</span></span>
+      <h2 tabindex="-1">Which topics did you like least?<span class="zh">你最不喜歡哪些課題？</span></h2></legend>
+      <p class="hint">Pick 1 to 3. Your favorites from Q5 are greyed out. 選 1 到 3 個，上一題選過的會變灰。</p>
+      <div class="opts chips" data-topics="q7"></div>
+      <div class="count" id="q7c"></div>
+      <div class="why"><label for="q7_why">Why? <span class="zh">為什麼？選填</span></label>
+      <input type="text" id="q7_why" name="q7_why" placeholder="Optional · 選填"></div>
+      <p class="need">Pick at least one, or "None, I enjoyed them all". 請至少選一個，或選「沒有，每個都喜歡」。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q8" data-sec="Souvenirs" hidden>
+    <div class="card">
+      <span class="kicker">Q7 · Souvenirs <span>旅途紀念品</span></span>
+      <h2 tabindex="-1"><label for="q8">Tell me one thing, anything at all, that you remember most from this class.<span class="zh">告訴我一件事，任何事都可以，是你在這堂課印象最深的。</span></label></h2>
+      <div class="starters" id="starters">
+        <button type="button" data-text="I remember when ">I remember when… <span>我記得…</span></button>
+        <button type="button" data-text="The most useful thing was ">The most useful thing was… <span>最有用的是…</span></button>
+        <button type="button" data-text="I'll never forget ">I'll never forget… <span>我不會忘記…</span></button>
+      </div>
+      <textarea id="q8" name="q8" rows="4" placeholder="A moment, an idea, a game, a sentence… 一個時刻、一個想法、一個遊戲、一句話…"></textarea>
+      <p class="need">Write one thing to continue. A few words is enough. 寫下一件事就能繼續，幾個字就夠了。</p>
+    </div>
+  </section>
+
+  <section class="step" data-step="q9" data-sec="Landing" hidden>
+    <div class="card"><fieldset>
+      <legend><span class="kicker">Q8 · Landing <span>降落</span></span>
+      <h2 tabindex="-1">How likely are you to recommend this course to a friend?<span class="zh">你有多大可能會推薦這門課給朋友？</span></h2></legend>
+      <div class="opts scale nps" data-scale="q9" data-n="11" data-from="0"></div>
+      <div class="ends"><span>0 · Not at all<span class="zh">完全不會</span></span><span>10 · Absolutely<span class="zh">一定會</span></span></div>
+      <p class="react" id="r-q9" aria-live="polite"></p>
+      <p class="need">Pick a number to continue. 選一個數字就能繼續。</p>
+    </fieldset></div>
+  </section>
+
+  <section class="step" data-step="q10" data-sec="Landing" hidden>
+    <div class="card">
+      <span class="kicker">Q9 · Landing <span>降落</span></span>
+      <h2 tabindex="-1"><label for="q10">Write me a postcard. A few words for me, anything you'd like to say.<span class="zh">寫一張明信片給我，幾句話，想說什麼都可以。</span></label></h2>
+      <p class="hint">English or 中文 are both fine. A few sentences is enough. 寫中文或英文都可以，幾句話就好。</p>
+      <div class="postcard">
+        <textarea id="q10" name="q10"></textarea>
+        <div class="side">
+          <div>To<b>Francis</b></div>
+          <div>From<b>A passenger<span class="zh">一位乘客</span></b></div>
+        </div>
+      </div>
+      <label class="tick" id="sharerow" hidden><input type="checkbox" id="q10_share" name="q10_share"> <span>Yes, you may share this anonymously.<span class="zh">可以匿名分享這段話。</span></span></label>
+    </div>
+  </section>
+
+  <section class="step" data-step="review" data-sec="Final check" hidden>
+    <div class="card">
+      <span class="kicker">Final check <span>最後檢查</span></span>
+      <h2 tabindex="-1">Ready to land?<span class="zh">準備降落了嗎？</span></h2>
+      <p class="hint">Tap any answer to change it. 點任何一題就能修改。</p>
+      <div class="rvlist" id="rvlist"></div>
+      <p class="foot" style="color:var(--mute)">No names or emails are collected. 不會收集姓名或 email。</p>
+    </div>
+  </section>
+
+  <div class="nav">
+    <div class="wrap" style="flex-direction:column;align-items:stretch;gap:0">
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div style="display:flex;gap:10px">
+        <button type="button" id="prev" hidden>Back 上一題</button>
+        <button type="submit" id="next">Start boarding 開始登機</button>
+      </div>
+    </div>
+  </div>
+</form>
+</main>
+
+<section class="landed" id="landed" hidden>
+  <div class="lwrap">
+    <div class="thx">
+      <h2 tabindex="-1">Thank you for flying FMGB Airways.<span class="zh">感謝搭乘 FMGB 航空</span></h2>
+    </div>
+    <div class="bye">
+      <div class="photo">
+        <img src="img/francis.jpg" width="900" height="1350" alt="Francis in a blue blazer, pointing at the camera">
+        <div class="mark" aria-label="Landed">LANDED<small id="landdate">24 DEC 2026</small></div>
+      </div>
+      <div class="words">
+        <p class="last">The best investment you can make is in <em>yourself.</em></p>
+        <p>You are richer than you think. You have time.</p>
+        <p>Thank you for joining me every Thursday morning, and for every question you were brave enough to ask in English.</p>
+        <p>Our class is over, but your journey is only starting. You don't need to have it all figured out yet. Keep learning, stay curious, and be kind to yourself on the hard days.</p>
+        <p>Wherever life takes you, my door stays open. If you ever have a question about life or work, message me anytime. I mean it.</p>
+        <ul class="reach">
+          <li><span>LINE ID</span><b>lee800840</b></li>
+          <li><span>WhatsApp</span><b>+886 987 800 840</b></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/francis-lee-2138203/" target="_blank" rel="noopener">Francis Lee ↗</a></li>
+        </ul>
+        <p class="sign">Thank you for a great semester. Francis</p>
+      </div>
+    </div>
+    <p class="note" id="prevnote" hidden>Preview only: this copy of the page is not connected to a sheet, so your answers were not saved. 這是預覽頁，答案沒有存起來。</p>
+  </div>
+</section>
+
+<script>
+{
+  // Paste your Google Apps Script web app URL between the quotes.
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxzO1R5doVxHBafwtappYGzZyexH-jSqbzr4mScnx5z1xh7zjeissHkOOi6v1EIMoat/exec";
+
+  const TOPICS = ["Introduction","Different financial cities","Investment 101","Fundamental analysis","Technical analysis","Writing a CV","Green and climate change","Financial crisis","Interview","Three pieces of advice"];
+  const NONE = "None, I enjoyed them all";
+  const MAX = 3;
+  const KEY = "fmgb-arrival-card";
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const star = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+
+  // build the answer buttons
+  $("#q1stars").innerHTML = [1,2,3,4,5].map(n => `<label id="q1l${n}"><input type="radio" name="q1" id="q1-${n}" value="${n}" aria-label="${n} star${n>1?"s":""}"><span>${star}</span></label>`).join("");
+  $$("[data-scale]").forEach(el => {
+    const name = el.dataset.scale, n = +el.dataset.n, from = +(el.dataset.from || 1);
+    el.innerHTML = Array.from({length:n}, (_, i) => i + from).map(v => `<label><input type="radio" name="${name}" id="${name}-${v}" value="${v}"><span class="pill">${v}</span></label>`).join("");
+  });
+  $$("[data-words]").forEach(el => {
+    const name = el.dataset.words;
+    el.innerHTML = el.dataset.opts.split("|").map(x => { const [o, zh] = x.split("="); return `<label><input type="radio" name="${name}" id="${name}-${slug(o)}" value="${o}"><span class="pill"><span class="dot"></span>${o}<span class="zh">${zh}</span></span></label>`; }).join("");
+  });
+  $$("[data-topics]").forEach(el => {
+    const name = el.dataset.topics;
+    const list = name === "q7" ? [...TOPICS.filter(t => t !== "Introduction"), NONE] : TOPICS;
+    el.innerHTML = list.map(o => `<label><input type="checkbox" name="${name}" id="${name}-${slug(o)}" value="${o}"><span class="pill">${o}${o === NONE ? '<span class="zh">沒有，每個都喜歡</span>' : ""}${name === "q7" && o !== NONE ? '<span class="fav" hidden>Q5</span>' : ""}</span></label>`).join("");
+  });
+
+  const picked = name => $$(`input[name="${name}"]:checked`).map(i => i.value);
+  const radio = name => (picked(name)[0] ?? "");
+  const postcard = () => $("#q10").value.trim();
+
+  const ORDER = ["welcome","q1","q2","q3","q4","q6","q7","q8","q9","q10","review"];
+  const REQUIRED = ["q1","q2","q3","q4","q6","q7","q8","q9"];
+  const SEC_ZH = {"Your flight":"你的航程","Souvenirs":"旅途紀念品","Landing":"降落","Final check":"最後檢查"};
+  const checks = {
+    q1: () => radio("q1"), q2: () => radio("q2"), q3: () => radio("q3"),
+    q4: () => radio("q4_before") && radio("q4_now"),
+    q6: () => picked("q6").length, q7: () => picked("q7").length,
+    q8: () => $("#q8").value.trim(), q9: () => radio("q9"), q10: () => true
+  };
+
+  let cur = 0, fromReview = false, timer = 0;
+  const stepEl = k => $(`.step[data-step="${k}"]`);
+  const qnum = k => ORDER.indexOf(k); // 1..9 for questions
+
+  $("#dots").innerHTML = Array.from({length:9}, (_, i) => `<b style="left:${i / 8 * 100}%"></b>`).join("");
+
+  // friendly reactions
+  function react(k) {
+    const out = $("#r-" + k); if (!out) return;
+    let t = "";
+    if (k === "q1") t = {1:"Sorry about the turbulence. 抱歉讓你一路顛簸。",2:"Thanks for being honest. 謝謝你的誠實。",3:"A steady flight. 平穩的一趟。",4:"Glad it was a smooth ride! 很高興一路順利！",5:"Welcome to first class! 歡迎來到頭等艙！"}[radio("q1")] || "";
+    if (k === "q2") { const v = +radio("q2"); t = !v ? "" : v <= 2 ? "Thanks, this helps me improve. 謝謝，這能幫我改進。" : v === 3 ? "Good to know. 了解了。" : "Great to hear! 太好了！"; }
+    if (k === "q3") t = radio("q3") ? "Got it. 收到。" : "";
+    if (k === "q4" && checks.q4()) { const d = radio("q4_now") - radio("q4_before"); t = d > 0 ? `Up ${d} level${d > 1 ? "s" : ""}. You took off! 進步了 ${d} 級，起飛了！` : d === 0 ? "Steady altitude. 維持高度。" : "Thanks for telling me. 謝謝你告訴我。"; }
+    if (k === "q4" && !checks.q4()) t = radio("q4_before") || radio("q4_now") ? "One more row to go. 還有一列。" : "";
+    if (k === "q9") { const v = radio("q9"); t = v === "" ? "" : +v >= 9 ? "Thank you! 謝謝你！" : +v >= 7 ? "Thanks! 謝謝！" : "Thanks for being honest. 謝謝你的誠實。"; }
+    out.textContent = t;
+  }
+
+  function paintStars() {
+    const v = +radio("q1") || 0;
+    for (let n = 1; n <= 5; n++) $("#q1l" + n).classList.toggle("on", n <= v);
+  }
+
+  function syncTopics(e) {
+    const t = e && e.target;
+    if (t && t.name === "q7" && t.checked) {
+      if (t.value === NONE) $$('input[name="q7"]').forEach(i => { if (i !== t) i.checked = false; });
+      else $("#q7-" + slug(NONE)).checked = false;
+    }
+    for (const name of ["q6","q7"]) {
+      const on = picked(name).filter(v => v !== NONE);
+      if (t && t.name === name && t.checked && t.value !== NONE && on.length > MAX) t.checked = false;
+    }
+    const most = picked("q6");
+    $$('input[name="q7"]').forEach(i => {
+      const clash = most.includes(i.value);
+      if (clash) i.checked = false;
+      i.disabled = clash;
+      const fav = i.nextElementSibling.querySelector(".fav");
+      if (fav) fav.hidden = !clash;
+    });
+    for (const name of ["q6","q7"]) {
+      const on = picked(name), full = on.filter(v => v !== NONE).length;
+      const bars = `<i aria-hidden="true">${[0,1,2].map(n => `<b class="${n < full ? "on" : ""}"></b>`).join("")}</i>`;
+      $("#" + name + "c").innerHTML = on.includes(NONE) ? "You enjoyed them all. 每個都喜歡。" : `${bars}<span>${full} of ${MAX} picked 已選 ${full} 個` + (full >= MAX ? ". Untick one to swap. 要換的話先取消一個。" : "") + "</span>";
+    }
+  }
+
+  function updateNav() {
+    const k = ORDER[cur], next = $("#next");
+    $("#prev").hidden = k === "welcome";
+    let label;
+    if (k === "welcome") label = "Start boarding 開始登機";
+    else if (k === "review") label = "Submit 送出抵達卡";
+    else if (fromReview) label = "Back to final check 回到最後檢查";
+    else if (k === "q10") label = "Next 下一步";
+    else label = "Next 下一題";
+    next.textContent = label;
+    next.classList.toggle("wait", REQUIRED.includes(k) && !checks[k]());
+    $("#sharerow").hidden = !postcard();
+  }
+
+  function updateTrack() {
+    const k = ORDER[cur], n = qnum(k);
+    const pct = k === "review" ? 100 : Math.max(0, n - 1) / 8 * 100;
+    $("#trail").style.width = pct + "%";
+    $("#plane").style.left = pct + "%";
+    $$("#dots b").forEach((b, i) => b.classList.toggle("on", i < (k === "review" ? 9 : n)));
+    const sec = stepEl(k).dataset.sec || "";
+    $("#count").textContent = k === "review" ? "9 / 9" : `${n} / 9`;
+    $("#sec").textContent = `${sec} ${SEC_ZH[sec] || ""}`;
+  }
+
+  function show(i, dir) {
+    clearTimeout(timer);
+    stepEl(ORDER[cur]).hidden = true;
+    cur = i;
+    const k = ORDER[cur], el = stepEl(k);
+    el.hidden = false;
+    el.classList.remove("back");
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    if (dir < 0) el.classList.add("back");
+    document.body.dataset.at = k;
+    $("#msg").textContent = "";
+    if (k === "review") buildReview();
+    updateNav(); updateTrack();
+    window.scrollTo(0, 0);
+    const h = el.querySelector("h1,h2");
+    if (h) h.focus({preventScroll: true});
+    save();
+  }
+
+  function flag(k) {
+    const el = stepEl(k), c = el.querySelector(".card");
+    el.classList.add("bad");
+    if (c && !reduce.matches) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+  }
+
+  function next() {
+    const k = ORDER[cur];
+    if (k === "review") return send();
+    if (REQUIRED.includes(k) && !checks[k]()) return flag(k);
+    if (fromReview) { fromReview = false; return show(ORDER.length - 1, 1); }
+    show(cur + 1, 1);
+  }
+  function prev() {
+    if (fromReview) { fromReview = false; return show(ORDER.length - 1, -1); }
+    if (cur > 0) show(cur - 1, -1);
+  }
+
+  // final check
+  const RV = [
+    ["q1","Overall","整體", () => radio("q1") && `${"★".repeat(+radio("q1"))}  ${radio("q1")} / 5`],
+    ["q2","Learned","學到多少", () => radio("q2") && `${radio("q2")} / 5`],
+    ["q3","English level","英文程度", () => radio("q3")],
+    ["q4","Speaking English","用英文發言", () => checks.q4() && `Before 修課前 ${radio("q4_before")} → Now 現在 ${radio("q4_now")}`],
+    ["q6","Liked most","最喜歡", () => picked("q6").join(", ")],
+    ["q7","Liked least","最不喜歡", () => picked("q7").join(", ")],
+    ["q8","Remember most","印象最深", () => $("#q8").value.trim()],
+    ["q9","Recommend","推薦", () => radio("q9") && `${radio("q9")} / 10`],
+    ["q10","Postcard","明信片", () => postcard()]
+  ];
+  function buildReview() {
+    const list = $("#rvlist");
+    list.replaceChildren();
+    RV.forEach(([k, en, zh, val], i) => {
+      const v = val(), req = REQUIRED.includes(k);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "rv" + (!v ? (req ? " miss" : " skip") : "");
+      const n = document.createElement("span"); n.className = "n mono"; n.textContent = i + 1;
+      const t = document.createElement("span"); t.className = "t";
+      const lab = document.createElement("b"); lab.textContent = `${en} ${zh}`;
+      const a = document.createElement("span"); a.textContent = v || (req ? "Not answered yet 還沒回答" : "Not written yet 還沒寫");
+      t.append(lab, a);
+      const e = document.createElement("span"); e.className = "e"; e.textContent = v ? "Edit 修改" : "Answer 填寫";
+      b.append(n, t, e);
+      b.addEventListener("click", () => { fromReview = true; show(ORDER.indexOf(k), -1); });
+      list.append(b);
+    });
+  }
+
+  // keep unsent answers on this device only
+  function save() {
+    try {
+      const d = {};
+      $$("#card input, #card textarea").forEach(e => { if (e.id) d[e.id] = /checkbox|radio/.test(e.type) ? e.checked : e.value; });
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (err) {}
+  }
+  function restore() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!d) return false;
+      let any = false;
+      for (const [id, v] of Object.entries(d)) {
+        const e = document.getElementById(id);
+        if (!e || !e.closest("#card")) continue;
+        if (/checkbox|radio/.test(e.type)) { e.checked = !!v; any = any || !!v; }
+        else if (typeof v === "string") { e.value = v; any = any || !!v.trim(); }
+      }
+      return any;
+    } catch (err) { return false; }
+  }
+
+  async function send() {
+    const missing = REQUIRED.filter(k => !checks[k]());
+    if (missing.length) {
+      $("#msg").textContent = `${missing.length} question${missing.length > 1 ? "s" : ""} still need an answer. 還有 ${missing.length} 題沒回答。`;
+      fromReview = true; show(ORDER.indexOf(missing[0]), -1); flag(missing[0]);
+      return;
+    }
+    const data = {
+      overall: radio("q1"), learned: radio("q2"), english_level: radio("q3"),
+      speaking_before: radio("q4_before"), speaking_now: radio("q4_now"),
+      liked_most: picked("q6").join("; "), liked_most_why: $("#q6_why").value.trim(),
+      liked_least: picked("q7").join("; "), liked_least_why: $("#q7_why").value.trim(),
+      remember: $("#q8").value.trim(), recommend: radio("q9"),
+      postcard: postcard(), share_ok: $("#q10_share").checked ? "Yes" : "No"
+    };
+    const btn = $("#next");
+    btn.disabled = true;
+    btn.textContent = "Landing… 降落中…";
+    let saved = false;
+    if (ENDPOINT) {
+      try {
+        await fetch(ENDPOINT, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(data)});
+        saved = true;
+      } catch (err) {
+        btn.disabled = false;
+        updateNav();
+        $("#msg").textContent = "The card didn't go through. Check your connection and press Submit again. 沒有送出，請確認網路後再按一次送出。";
+        return;
+      }
+    }
+    $("#prevnote").hidden = saved;
+    const d = new Date(), M = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    $("#landdate").textContent = `${String(d.getDate()).padStart(2,"0")} ${M[d.getMonth()]} ${d.getFullYear()}`;
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    form.reset();
+    btn.disabled = false;
+    document.body.classList.add("done");
+    $("main").hidden = true;
+    $("#landed").hidden = false;
+    window.scrollTo(0, 0);
+    $("#landed h2").focus({preventScroll: true});
+  }
+
+  const form = $("#card");
+  form.addEventListener("change", e => {
+    const step = e.target.closest(".step"), k = step && step.dataset.step;
+    paintStars(); syncTopics(e);
+    if (k) { react(k); if (checks[k]()) step.classList.remove("bad"); }
+    updateNav(); save();
+  });
+  form.addEventListener("input", e => {
+    const step = e.target.closest(".step"), k = step && step.dataset.step;
+    if (k && checks[k]()) step.classList.remove("bad");
+    updateNav(); save();
+  });
+  form.addEventListener("submit", e => { e.preventDefault(); next(); });
+  $("#prev").addEventListener("click", prev);
+
+  $$("#starters button").forEach(b => b.addEventListener("click", () => {
+    const ta = $("#q8"), cur = ta.value.trim();
+    ta.value = (cur ? cur + " " : "") + b.dataset.text;
+    ta.focus();
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+    ta.dispatchEvent(new Event("input", {bubbles: true}));
+  }));
+
+  $("#resume").hidden = !restore();
+  paintStars(); syncTopics(); ["q1","q2","q3","q4","q9"].forEach(react);
+  updateNav(); updateTrack();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
